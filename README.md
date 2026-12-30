@@ -1,41 +1,44 @@
-﻿# AgroAssist
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Satyam-ptl/AgroAssist/django.yml?branch=main)](https://github.com/Satyam-ptl/AgroAssist/actions)
+# AgriFlow – Agriculture Management Platform
+
+[![CI](https://img.shields.io/github/actions/workflow/status/vanshvj2005/AgriFlow/django.yml?branch=main)](https://github.com/vanshvj2005/AgriFlow/actions)
 [![Python](https://img.shields.io/badge/Python-3.11-blue)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-REST-green)](https://www.djangoproject.com/)
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B)](https://flutter.dev/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-AgroAssist is a full-stack agriculture management platform with a Django REST backend and a Flutter frontend. It helps manage crops, farmers, farm tasks, weather alerts, reminders, and admin workflows in one place.
+AgriFlow is a full-stack agriculture management platform built with Django REST Framework and Flutter. It provides a centralized solution for managing farmers, crops, farm tasks, weather information, reminders, and administrative workflows through a cross-platform application.
 
 ## Overview
 
-The repository is organized into three main areas:
+The project consists of three main components:
 
-- `backend/` for the Django project, API, database config, and deployment files
-- `frontend/` for the Flutter app
-- `docs/` for setup and project guides
+- `backend/` – Django backend, REST APIs, database configuration, and deployment files.
+- `frontend/` – Flutter application for web and Android.
+- `docs/` – Technical documentation, setup instructions, and integration guides.
 
-## Features
+## Key Features
 
-- Token-based authentication for admin and farmer roles
-- Crop, farmer, task, and weather management APIs
-- Pagination, filtering, validation, and role-based permissions
-- Reminder generation for farm tasks
-- Cross-platform Flutter UI for web and Android
-- Docker and GitHub Actions support
+- Token-based authentication supporting Admin and Farmer roles.
+- REST APIs for crop, farmer, task, and weather management.
+- Role-based permissions and request validation.
+- API pagination and filtering.
+- Farm task reminders and reminder generation.
+- Cross-platform Flutter interface for web and Android.
+- Docker and GitHub Actions integration.
 
-## Tech Stack
+## Technology Stack
 
-- Backend: Python, Django, Django REST Framework
-- Frontend: Flutter, Dart
-- Database: SQLite by default, PostgreSQL via `DATABASE_URL`
-- CI/CD: GitHub Actions
-- Containerization: Docker and Docker Compose
+- **Backend:** Python, Django, Django REST Framework
+- **Frontend:** Flutter, Dart
+- **Database:** SQLite, PostgreSQL
+- **DevOps:** Docker, Docker Compose, GitHub Actions
+- **API Development:** REST APIs, Token Authentication
 
-## Folder Structure
+## Project Structure
 
 ```text
-AgroAssist/
+AgriFlow/
 ├── backend/
 │   ├── AgroAssist_Backend/
 │   ├── api/
@@ -54,129 +57,153 @@ AgroAssist/
 └── README.md
 ```
 
-## Setup
+> Note: Existing internal Django and Flutter directory names are retained to avoid breaking imports and project configuration.
+
+## Getting Started
 
 ### Prerequisites
 
 - Python 3.11 or newer
 - Flutter stable channel
 - Git
-- Optional: Docker Desktop for containerized PostgreSQL
+- Docker Desktop (optional)
 
 ### Backend Setup
 
-```powershell
+```bash
 cd backend
+
 python -m venv .venv
-.venv\Scripts\activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
+
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
+Backend runs locally at:
+
+`http://127.0.0.1:8000/`
+
 ### Frontend Setup
 
-```powershell
+```bash
 cd frontend/agro_assist_app
+
 flutter pub get
 flutter run
 ```
 
 ### Docker Setup
 
-```powershell
+```bash
 docker compose up --build
 ```
 
-The Django service uses the PostgreSQL container and reads environment values from `backend/.env`.
+The Docker configuration uses PostgreSQL and environment variables configured in `backend/.env`.
 
-## Deployment Guide
+## Deployment
 
-### Backend (Vercel)
+### Backend Deployment
+
+The backend includes Vercel deployment configuration.
 
 1. Import the repository into Vercel.
-2. Set root directory to `backend`.
-3. Build command: `pip install -r requirements.txt`.
-4. Output command (if asked): `python manage.py collectstatic --noinput`.
-5. Configure environment variables from `backend/.env.example`:
-	- `SECRET_KEY`
-	- `DEBUG=False`
-	- `ALLOWED_HOSTS=.vercel.app,<your-domain>`
-	- `DATABASE_URL=<production-postgres-url>`
-	- `CORS_ALLOW_ALL_ORIGINS=False`
-	- `CORS_ALLOWED_ORIGINS=<frontend-domain>`
-	- `CSRF_TRUSTED_ORIGINS=<frontend-domain>`
+2. Configure the backend directory as the root directory.
+3. Install dependencies using `pip install -r requirements.txt`.
+4. Configure the required environment variables.
+5. Configure the production database and allowed frontend origins.
 
-### Containerized Backend (VM / ECS / Azure / GCP)
+### Environment Variables
 
-```powershell
-docker compose up -d --build
-docker compose logs -f django
+Configure the following variables in the backend environment:
+
+```env
+SECRET_KEY=your-secret-key
+DEBUG=False
+ALLOWED_HOSTS=your-domain
+DATABASE_URL=your-postgresql-url
+CORS_ALLOW_ALL_ORIGINS=False
+CORS_ALLOWED_ORIGINS=your-frontend-domain
+CSRF_TRUSTED_ORIGINS=your-frontend-domain
 ```
 
-Production notes:
+Never commit actual secrets or credentials.
 
-- Keep `DEBUG=False`.
-- Use a managed PostgreSQL database and strong credentials.
-- Set `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE`, and `CSRF_COOKIE_SECURE` to `True` behind HTTPS.
-- Restrict CORS and CSRF origins to your frontend domains only.
+### Production Security
 
-## Release Workflow (GitHub)
+- Keep `DEBUG=False` in production.
+- Use a managed PostgreSQL database.
+- Configure HTTPS and secure cookies.
+- Restrict CORS and CSRF origins.
+- Use strong database credentials.
+- Store secrets in environment variables.
 
-```powershell
-git checkout -b release/prod-hardening
-git add .
-git commit -m "chore: production hardening, docker entrypoint, ci and deployment docs"
-git push -u origin release/prod-hardening
-```
+## Development and Testing
 
-Then open a PR to `main` and verify GitHub Actions checks pass before merge.
+### Backend Checks
 
-## Environment Files
-
-- `backend/.env` is local only and should never be committed
-- `backend/.env.example` is committed and contains placeholder values
-- `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, and `DATABASE_URL` are loaded from environment variables
-
-## API Docs
-
-- Backend project summary: `docs/PROJECT_SUMMARY.md`
-- Beginner guide: `docs/BEGINNER_FILE_GUIDE.md`
-- Change log: `docs/CHANGES_SUMMARY.md`
-- CSV import guide: `docs/CSV_IMPORT_GUIDE.md`
-- Flutter integration notes: `docs/FLUTTER_DJANGO_INTEGRATION.md`
-- Implementation notes: `docs/IMPLEMENTATION_COMPLETE.md`
-- Quick start: `docs/QUICK_START.md`
-- Technical integration: `docs/TECHNICAL_INTEGRATION.md`
-
-## Development Checks
-
-```powershell
-# Backend
+```bash
 cd backend
-python manage.py check
-python manage.py test AgroAssist_Backend.crops AgroAssist_Backend.farmers AgroAssist_Backend.tasks AgroAssist_Backend.weather
 
-# Frontend
+python manage.py check
+
+python manage.py test AgroAssist_Backend.crops AgroAssist_Backend.farmers AgroAssist_Backend.tasks AgroAssist_Backend.weather
+```
+
+### Flutter Checks
+
+```bash
 cd frontend/agro_assist_app
+
 flutter analyze
 flutter test
 ```
 
-## Security Notes
+## Documentation
 
-- Do not commit real secrets or credentials
-- Use `createsuperuser` instead of shared admin credentials
-- Keep `db.sqlite3` out of version control
+The `docs/` directory contains additional technical documentation:
 
-## Contributing
+- Project Summary
+- Beginner File Guide
+- Change Log
+- CSV Import Guide
+- Flutter and Django Integration
+- Implementation Notes
+- Quick Start Guide
+- Technical Integration Guide
 
-1. Create a branch for your work
-2. Make focused changes
-3. Run the relevant backend or Flutter checks
-4. Open a pull request
+## Engineering Highlights
+
+- Django REST Framework-based backend architecture.
+- Separation of backend APIs and Flutter frontend.
+- Token-based authentication and role-based authorization.
+- Database-backed crop, farmer, task, and weather workflows.
+- Containerized development using Docker.
+- Automated checks through GitHub Actions.
+
+## Future Improvements
+
+- Advanced crop analytics and reporting.
+- Integration with additional weather data providers.
+- Improved notification and reminder delivery.
+- Enhanced offline support for the Flutter application.
+- Additional automated API and integration tests.
+
+## Contribution and Maintenance
+
+This repository is maintained and extended by Vansh Jain. It builds upon an existing open-source implementation. Original source attribution and applicable MIT licence terms are retained.
+
+Further development focuses on understanding, extending, testing, and improving the backend APIs and Flutter application.
 
 ## License
 
-This project is released under the MIT License.
+This project is distributed under the MIT License. See the `LICENSE` file for details.
+
+## Repository
+
+GitHub: https://github.com/vanshvj2005/AgriFlow
